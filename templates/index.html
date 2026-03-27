@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRM - 事件跟进原型</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">CRM - 事件跟进</div>
+        <div class="muted">可持续录入 + 历史追溯 + KPI 预览（原型版）</div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="sidebar-title">客户列表</div>
+          <div class="sidebar-sub">点击客户查看详情与跟进历史</div>
+          <div class="customer-search">
+            <input id="customerSearch" placeholder="搜索客户名称/联系人" />
+          </div>
+          <div id="customerList" class="customer-list"></div>
+        </aside>
+
+        <main class="main">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">客户详情</div>
+                <div id="customerMeta" class="panel-sub muted">请选择一个客户</div>
+              </div>
+              <div class="panel-actions">
+                <button id="refreshBtn" class="btn secondary" type="button">刷新</button>
+              </div>
+            </div>
+
+            <div class="customer-detail" id="customerDetail"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">新增跟进事件</div>
+                <div class="panel-sub muted">电话沟通 / 线上会议 / 上门拜访等，支持不断追加</div>
+              </div>
+            </div>
+
+            <form id="followupForm" class="form">
+              <div class="form-row">
+                <label>事件类型</label>
+                <select id="followupType" required>
+                  <option value="phone">电话沟通</option>
+                  <option value="online_meeting">线上会议</option>
+                  <option value="visit">上门拜访</option>
+                  <option value="email">邮件沟通</option>
+                  <option value="other">其他</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label>发生时间</label>
+                <input id="occurredAt" type="datetime-local" required />
+              </div>
+
+              <div class="form-row">
+                <label>销售人员</label>
+                <select id="salesId" required></select>
+              </div>
+
+              <div class="form-row">
+                <label>事件摘要</label>
+                <input id="summary" placeholder="例如：确认需求范围 / 对齐报价口径" />
+              </div>
+
+              <div class="form-row">
+                <label>跟进内容</label>
+                <textarea id="content" rows="4" placeholder="记录本次沟通的要点、对方反馈、承诺动作等（用于 KPI/追溯）" required></textarea>
+              </div>
+
+              <div class="form-row">
+                <label>下次跟进时间（可选）</label>
+                <input id="nextFollowupAt" type="datetime-local" />
+              </div>
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit">保存跟进</button>
+                <div id="formError" class="error" role="alert"></div>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">跟进历史记录</div>
+                <div class="panel-sub muted">按时间倒序展示，便于追溯每次沟通</div>
+              </div>
+              <div class="panel-actions">
+                <div class="chip muted" id="historyCount">0 条</div>
+              </div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">KPI 预览（为后续考核做准备）</div>
+                <div class="panel-sub muted">原型版：统计不同类型次数、覆盖客户数、最近一次时间、窗口期“下次跟进”数量</div>
+              </div>
+              <div class="panel-actions">
+                <label class="inline">
+                  <span class="muted">窗口：</span>
+                  <select id="kpiWindowDays">
+                    <option value="7" selected>最近 7 天</option>
+                    <option value="14">最近 14 天</option>
+                    <option value="30">最近 30 天</option>
+                  </select>
+                </label>
+                <button id="kpiRefreshBtn" class="btn secondary" type="button">更新 KPI</button>
+              </div>
+            </div>
+            <div id="kpiBox" class="kpi-box"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

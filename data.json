@@ -1,0 +1,113 @@
+{
+  "sales": [
+    {
+      "id": "s1",
+      "name": "张三"
+    },
+    {
+      "id": "s2",
+      "name": "李四"
+    },
+    {
+      "id": "s3",
+      "name": "王五"
+    }
+  ],
+  "customers": [
+    {
+      "id": "c1",
+      "name": "Acme 科技有限公司",
+      "industry": "SaaS",
+      "stage": "需求收集",
+      "owner_sales_id": "s1",
+      "contact": "张总",
+      "phone": "13800000001"
+    },
+    {
+      "id": "c2",
+      "name": "绿城建设集团",
+      "industry": "建筑工程",
+      "stage": "方案评估",
+      "owner_sales_id": "s2",
+      "contact": "陈经理",
+      "phone": "13800000002"
+    },
+    {
+      "id": "c3",
+      "name": "星河贸易（上海）",
+      "industry": "贸易",
+      "stage": "洽谈中",
+      "owner_sales_id": "s3",
+      "contact": "李总",
+      "phone": "13800000003"
+    }
+  ],
+  "followups": [
+    {
+      "id": "979683b1-48a4-4029-9539-1b1982f0b3d7",
+      "customer_id": "c1",
+      "sales_id": "s1",
+      "type": "phone",
+      "occurred_at": "2026-03-18T10:20",
+      "summary": "初步确认需求与采购周期",
+      "content": "对方关注交付周期与预算区间，约定下周补充材料。",
+      "next_followup_at": "2026-03-25T14:00",
+      "created_at": "2026-03-18T10:25"
+    },
+    {
+      "id": "138b580e-dd3c-4ebf-9e7a-abc320d9ab2a",
+      "customer_id": "c1",
+      "sales_id": "s1",
+      "type": "online_meeting",
+      "occurred_at": "2026-03-20T15:10",
+      "summary": "线上对齐功能范围",
+      "content": "演示了关键流程，双方对权限/审批流达成共识。",
+      "next_followup_at": "2026-03-28T11:00",
+      "created_at": "2026-03-20T15:20"
+    },
+    {
+      "id": "472dd603-cafe-49a5-ad62-859a766f5ca8",
+      "customer_id": "c2",
+      "sales_id": "s2",
+      "type": "visit",
+      "occurred_at": "2026-03-15T09:30",
+      "summary": "上门调研现状与痛点",
+      "content": "了解了现有系统架构，梳理了数据迁移风险点。",
+      "next_followup_at": "",
+      "created_at": "2026-03-15T09:45"
+    },
+    {
+      "id": "a3f176d3-9b64-4c54-92ae-c1001d73030a",
+      "customer_id": "c1",
+      "sales_id": "s1",
+      "type": "phone",
+      "occurred_at": "2026-03-27T10:00",
+      "summary": "测试摘要",
+      "content": "测试内容：用于验证创建与追溯",
+      "next_followup_at": "2026-03-28T10:00",
+      "created_at": "2026-03-27T19:04"
+    },
+    {
+      "id": "1b998ee6-ffaf-46b0-9faf-7b22243c236f",
+      "customer_id": "c1",
+      "sales_id": "s1",
+      "type": "phone",
+      "occurred_at": "2026-03-27T10:00",
+      "summary": "测试摘要",
+      "content": "测试内容：用于验证创建与追溯",
+      "next_followup_at": "2026-03-28T10:00",
+      "created_at": "2026-03-27T19:04"
+    },
+    {
+      "id": "4c3cfbab-9b77-4ac2-90b2-0fa7d31effd4",
+      "customer_id": "c1",
+      "sales_id": "s2",
+      "type": "phone",
+      "occurred_at": "2026-03-27T19:25",
+      "summary": "",
+      "content": "无",
+      "next_followup_at": "2026-03-28T11:40",
+      "created_at": "2026-03-27T19:39"
+    }
+  ]
+}
